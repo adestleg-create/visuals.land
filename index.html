@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Landro — Director & Filmmaker</title>
+
+  <!-- Meta -->
+  <meta name="description" content="Dirección y producción de videoclips con visión única. Conceptos visuales, dirección de arte y postproducción premium." />
+  <meta property="og:title" content="Landro" />
+  <meta property="og:description" content="Director y filmmaker especializado en videoclips. Conceptos visuales únicos, dirección de arte y postproducción premium." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:image" content="/assets/og-landro.jpg" />
+  <link rel="icon" type="image/png" href="imagenes/logo-landro.png" />
+  <link rel="apple-touch-icon" href="imagenes/logo-landro.png" />
+
+  <!-- Fonts + Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* --- Variables --- */
+    :root {
+      --color-accent: #6d9dc5;
+      --color-gray-950: #0a0a0a;
+      --color-gray-900: #111827;
+      --color-gray-800: #1f2937;
+      --color-gray-700: #374151;
+      --color-gray-500: #6b7280;
+      --color-gray-400: #9ca3af;
+      --color-white: #f3f4f6;
+      --color-blue-accent: #385077;
+      --color-purple-accent: #5b4b73;
+    }
+
+    /* --- Base --- */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-gray-950);
+      color: var(--color-gray-400);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Solo mostrar cursor personalizado si no hay preferencia de movimiento reducida */
+    @media (prefers-reduced-motion: no-preference) {
+      html, body {
+        cursor: none;
+      }
+    }
+
+    /* Animated background optimizado */
+    @keyframes liquid-bg { 
+      0% { background-position: 0% 50% } 
+      50% { background-position: 100% 50% } 
+      100% { background-position: 0% 50% } 
+    }
+    
+    .animated-bg { 
+      background-image: linear-gradient(270deg, #0a0a0a, #111827, #1f2937, #0a0a0a); 
+      background-size: 400% 400%; 
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .animated-bg {
+        animation: liquid-bg 20s ease-in-out infinite;
+      }
+    }
+
+    /* Blobs optimizados */
+    .blobs-container { 
+      position: fixed; 
+      inset: 0; 
+      z-index: -20; 
+      pointer-events: none; 
+      overflow: hidden; 
+      opacity: .4; 
+      filter: blur(80px); 
+    }
+    
+    .blob { 
+      position: absolute; 
+      background: linear-gradient(135deg, var(--color-blue-accent), var(--color-purple-accent)); 
+      border-radius: 50%;
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .blob {
+        animation: blob-move 20s ease-in-out infinite alternate, blob-scale 12s ease-in-out infinite alternate;
+      }
+    }
+    
+    .blob:nth-child(1){ top:10%; left:15%; width:300px; height:300px; animation-delay:0s }
+    .blob:nth-child(2){ bottom:5%; right:20%; width:400px; height:400px; animation-delay:3s }
+    .blob:nth-child(3){ top:40%; right:5%; width:250px; height:250px; animation-delay:6s }
+    .blob:nth-child(4){ bottom:30%; left:10%; width:350px; height:350px; animation-delay:9s }
+    .blob:nth-child(5){ top:25%; left:50%; width:200px; height:200px; animation-delay:12s }
+    
+    @keyframes blob-move { 
+      0% { transform: translate(0,0) } 
+      100% { transform: translate(150px,200px) } 
+    }
+    
+    @keyframes blob-scale { 
+      0% { transform: scale(1) } 
+      100% { transform: scale(1.2) } 
+    }
+
+    /* Cursor glow optimizado */
+    .cursor-glow { 
+      position: fixed; 
+      width: 60px; 
+      height: 60px; 
+      border-radius: 50%; 
+      background: rgba(109,157,197,.2); 
+      filter: blur(20px);
+      z-index: 1000; 
+      pointer-events: none; 
+      transform: translate(-50%,-50%); 
+      transition: width .3s, height .3s, background .3s, filter .3s; 
+    }
+    
+    .cursor-glow.interactive { 
+      width: 80px; 
+      height: 80px; 
+      background: rgba(109,157,197,.4); 
+      filter: blur(30px); 
+    }
+
+    /* Noise overlay */
+    .noise{ 
+      position: fixed; 
+      inset: 0; 
+      pointer-events: none;
+      background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250"><filter id="a" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" stitchTiles="stitch" result="b"></feTurbulence><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 5 -1"></feColorMatrix><feComposite in="SourceGraphic" operator="in"></feComposite></filter><rect width="100%" height="100%" filter="url(%23a)" opacity=".12"></rect></svg>');
+      opacity: 1; 
+      mix-blend-mode: overlay; 
+      z-index: 100; 
+    }
+
+    /* Hero optimizado */
+    .hero { 
+      position: relative; 
+      overflow: hidden; 
+      color: white; 
+    }
+    
+    .hero-overlay { 
+      position: absolute; 
+      inset: 0; 
+      background-image: radial-gradient(at 50% 10%, rgba(17,24,39,.95) 0%, rgba(10,10,10,1) 80%); 
+      z-index: -1; 
+    }
+    
+    @keyframes text-flow { 
+      from { background-position: 0% center } 
+      to { background-position: -200% center } 
+    }
+    
+    .metal {
+      font-weight: 900; 
+      font-size: clamp(3rem, 10vw, 8rem); 
+      line-height: 1; 
+      letter-spacing: -.05em; 
+      text-transform: uppercase; 
+      color: var(--color-gray-900);
+      background: linear-gradient(180deg, var(--color-white) 0%, var(--color-gray-400) 25%, var(--color-gray-700) 50%, var(--color-gray-400) 75%, var(--color-white) 100%);
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+      background-clip: text;
+      text-shadow: 0 4px 6px rgba(0,0,0,.25);
+      background-size: 200% auto;
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .metal {
+        animation: text-flow 3s ease-in-out infinite alternate;
+      }
+    }
+    
+    .hero-promise { 
+      font-size: clamp(1.5rem, 4vw, 2.5rem); 
+      color: var(--color-accent); 
+      margin-top: 1rem; 
+      line-height: 1.2; 
+      text-shadow: 0 0 10px rgba(109,157,197,0.4); 
+    }
+    
+    @keyframes pulse { 
+      0%, 100% { transform: scale(1) translateY(0); opacity: .8 } 
+      50% { transform: scale(1.02) translateY(-2px); opacity: 1 } 
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-promise { 
+        animation: pulse 4s ease-in-out infinite; 
+      }
+    }
+
+    .eyebrow { 
+      font-weight: 700; 
+      text-transform: uppercase; 
+      font-size: .875rem; 
+      letter-spacing: .1em; 
+      color: var(--color-gray-500); 
+    }
+    
+    .hero-copy { 
+      max-width: 600px; 
+      margin: 1.5rem auto 0; 
+      font-size: 1.125rem; 
+      color: var(--color-gray-400); 
+    }
+    
+    .meta { 
+      margin-top: 1.5rem; 
+      font-size: .875rem; 
+      color: var(--color-gray-500); 
+      font-weight: 700; 
+      letter-spacing: .05em; 
+      text-transform: uppercase; 
+    }
+
+    /* Cards optimizadas */
+    @keyframes glowing-border { 
+      0% { transform: rotate(0) } 
+      100% { transform: rotate(360deg) } 
+    }
+    
+    .card-container { 
+      position: relative; 
+      z-index: 1; 
+      border-radius: 1.5rem; 
+      overflow: hidden; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    
+    .card-container::before { 
+      content: ''; 
+      position: absolute; 
+      inset: -2px; 
+      background: conic-gradient(from 0deg, var(--color-accent) 0deg, var(--color-purple-accent) 90deg, var(--color-blue-accent) 180deg, var(--color-accent) 270deg, var(--color-purple-accent) 360deg);
+      z-index: -1; 
+      transition: opacity .3s; 
+      border-radius: 1.5rem; 
+      opacity: .7; 
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .card-container::before {
+        animation: glowing-border 20s linear infinite;
+      }
+    }
+    
+    .card-container:hover::before { 
+      opacity: 1; 
+    }
+    
+    .card {
+      position: relative; 
+      background-color: var(--color-gray-900); 
+      border: 1px solid var(--color-gray-800); 
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,.2); 
+      transition: transform .4s, box-shadow .4s, backdrop-filter .4s; 
+      overflow: hidden; 
+      backface-visibility: hidden; 
+      height: 100%;
+    }
+    
+    .card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 16px 32px rgba(0,0,0,.4), 0 0 30px rgba(109,157,197,0.2); 
+      backdrop-filter: blur(10px); 
+    }
+    
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .card:hover {
+        transform: translateY(-8px) rotateX(2deg) rotateY(-2deg) translateZ(10px);
+      }
+    }
+    
+    .card::before { 
+      content: ''; 
+      position: absolute; 
+      inset: 0; 
+      background: linear-gradient(to bottom, transparent 50%, rgba(109,157,197,.1) 100%); 
+      z-index: 10; 
+      opacity: 0; 
+      transition: opacity .3s; 
+      pointer-events: none; 
+    }
+    
+    .card:hover::before { 
+      opacity: 1; 
+    }
+
+    .divider { 
+      height: 1px; 
+      background: linear-gradient(to right, transparent, var(--color-accent), transparent); 
+    }
+    
+    .icon { 
+      width: 1.5rem; 
+      height: 1.5rem; 
+      stroke-width: 2.5; 
+      flex-shrink: 0; 
+      transition: transform .3s, color .3s; 
+    }
+    
+    .card:hover .icon { 
+      transform: scale(1.1) rotate(15deg); 
+      color: var(--color-white); 
+    }
+    
+    .text-accent { 
+      color: var(--color-accent); 
+    }
+
+    /* Reveal on scroll optimizado */
+    .reveal, .reveal-left, .reveal-right { 
+      opacity: 0; 
+      transform: translateY(20px); 
+      transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1); 
+    }
+    
+    .reveal-right { 
+      transform: translateX(20px); 
+    }
+    
+    .reveal-left { 
+      transform: translateX(-20px); 
+    }
+    
+    .reveal.revealed, .reveal-left.revealed, .reveal-right.revealed { 
+      opacity: 1; 
+      transform: none; 
+    }
+
+    /* Ripple FX optimizado */
+    .ripple { 
+      position: absolute; 
+      width: 24px; 
+      height: 24px; 
+      border-radius: 9999px; 
+      pointer-events: none; 
+      transform: translate(-50%,-50%) scale(0);
+      background: radial-gradient(circle, rgba(109,157,197,.35) 0%, rgba(109,157,197,0) 60%); 
+    }
+    
+    @keyframes ripple { 
+      to { 
+        transform: translate(-50%,-50%) scale(16); 
+        opacity: 0; 
+      } 
+    }
+    
+    @media (prefers-reduced-motion: no-preference) {
+      .ripple {
+        animation: ripple .8s ease-out forwards;
+      }
+    }
+
+    /* Links + focus mejorados */
+    a { 
+      text-decoration: none; 
+      position: relative; 
+    }
+    
+    a::after { 
+      content: ''; 
+      position: absolute; 
+      left: 0; 
+      bottom: -2px; 
+      width: 100%; 
+      height: 1px; 
+      transform: scaleX(0); 
+      transform-origin: left;
+      background: linear-gradient(to right, transparent, var(--color-accent), transparent); 
+      transition: transform .25s; 
+    }
+    
+    a:hover::after, a:focus-visible::after { 
+      transform: scaleX(1); 
+    }
+    
+    :focus-visible { 
+      outline: 2px solid rgba(109,157,197,.55); 
+      outline-offset: 2px; 
+      border-radius: .5rem; 
+    }
+
+    /* FAQ animation optimizada */
+    details { 
+      --faqd: .4s; 
+    }
+    
+    .details-content { 
+      overflow: hidden; 
+      max-height: 0; 
+      opacity: 0; 
+      transition: max-height var(--faqd) ease, opacity calc(var(--faqd) - .1s) ease; 
+    }
+    
+    details[open] .details-content { 
+      opacity: 1; 
+    }
+    
+    details summary { 
+      list-style: none; 
+      position: relative; 
+      cursor: pointer; 
+    }
+    
+    details summary::-webkit-details-marker { 
+      display: none; 
+    }
+    
+    details summary::after { 
+      content: '▸'; 
+      position: absolute; 
+      right: .25rem; 
+      top: 50%; 
+      transform: translateY(-50%) rotate(0); 
+      opacity: .6; 
+      transition: transform .25s, opacity .25s; 
+    }
+    
+    details[open] summary::after { 
+      transform: translateY(-50%) rotate(90deg); 
+      opacity: .9; 
+    }
+
+    /* Contact special background */
+    .contact-special {
+      background: radial-gradient(1200px 600px at 50% -20%, rgba(109,157,197,.18), rgba(0,0,0,.75) 60%);
+      box-shadow: 0 0 40px rgba(109,157,197,0.25);
+      border: 1px solid rgba(109,157,197,0.25);
+    }
+
+    /* Video thumbnail styles optimizados */
+    .video-thumbnail {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      transition: all 0.3s ease;
+      background: var(--color-gray-900);
+      border: 1px solid var(--color-gray-800);
+    }
+    
+    .video-thumbnail:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.4), 0 0 30px rgba(109,157,197,0.2);
+    }
+    
+    .video-thumbnail::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .video-thumbnail:hover::after {
+      opacity: 1;
+    }
+    
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(109, 157, 197, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    .video-thumbnail:hover .play-button {
+      opacity: 1;
+    }
+    
+    .play-button::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 18px solid white;
+      margin-left: 4px;
+    }
+    
+    .video-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 1rem 1rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+      z-index: 5;
+      transform: translateY(5px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .video-thumbnail:hover .video-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .video-title {
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .video-subtitle {
+      color: var(--color-gray-300);
+      font-size: 0.875rem;
+    }
+
+    /* VISUALS.LAND Logo Styles - MOVIDO A IZQUIERDA */
+    .visuals-logo-container {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      z-index: 2000;
+      pointer-events: none;
+    }
+    
+    .visuals-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    
+    .visuals-main {
+      font-size: 1.4rem; /* Reducido ligeramente para acomodar el texto más largo */
+      font-weight: 900;
+      color: var(--color-white);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 0 15px rgba(109,157,197,0.7);
+      background: linear-gradient(135deg, var(--color-white) 0%, var(--color-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .visuals-subtitle {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-gray-400);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    
+    .visuals-logo-decoration {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--color-accent), transparent);
+      margin-top: 0.5rem;
+      opacity: 0.8;
+    }
+
+    /* Mejoras de accesibilidad */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Reduce motion mejorado */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { 
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      
+      .cursor-glow { 
+        display: none !important; 
+      }
+      
+      html, body { 
+        cursor: auto; 
+      }
+    }
+
+    /* Mobile adjustments mejorados */
+    @media (max-width: 768px) {
+      .visuals-logo-container {
+        top: 1rem;
+        left: 1rem;
+      }
+      
+      .visuals-main {
+        font-size: 1rem; /* Reducido para móviles */
+      }
+      
+      .visuals-subtitle {
+        font-size: 0.65rem;
+      }
+      
+      /* Mejorar legibilidad en móviles */
+      .hero-copy {
+        font-size: 1rem;
+      }
+      
+      .card {
+        padding: 1rem;
+      }
+    }
+
+    /* Mejoras de contraste para accesibilidad */
+    @media (prefers-contrast: high) {
+      :root {
+        --color-gray-400: #ffffff;
+        --color-gray-500: #e5e7eb;
+      }
+      
+      .card {
+        border: 2px solid var(--color-accent);
+      }
+    }
+  </style>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Landro",
+    "areaServed": "Argentina",
+    "provider": {"@type": "Person", "name": "Landro Director"},
+    "description": "Dirección y producción de videoclips con visión única. Conceptos visuales, dirección de arte y postproducción premium."
+  }
+  </script>
+</head>
+
+<body class="antialiased animated-bg">
+  <!-- Overlays -->
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Blobs -->
+  <div class="blobs-container" aria-hidden="true">
+    <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
+  </div>
+
+  <!-- Partículas -->
+  <canvas id="particleCanvas" class="particle-canvas fixed inset-0 -z-10 pointer-events-none opacity-50"></canvas>
+
+  <!-- VISUALS.LAND Logo Fijo - ÚNICO LOGO VISIBLE -->
+  <div class="visuals-logo-container reveal">
+    <div class="visuals-logo">
+      <div class="visuals-main">VISUALS.LAND</div>
+      <div class="visuals-subtitle">MUSIC VIDEO & DIGITAL CREATIONS</div>
+      <div class="visuals-logo-decoration"></div>
+    </div>
+  </div>
+
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:block focus:bg-gray-900 focus:text-white focus:p-2">Saltar al contenido</a>
+
+  <div class="max-w-6xl mx-auto p-6 sm:p-10 lg:p-16 main-container" id="contenido">
+    <!-- HERO -->
+    <header class="hero reveal text-center p-8 sm:p-12 md:p-16" data-depth="0.1">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <span class="eyebrow">Dirección & Producción · Videoclips</span>
+      <h1 class="metal">Landro</h1>
+      <p class="text-xl text-gray-400 mt-2">Director & Filmmaker</p>
+      <p class="hero-promise">Videoclips que <strong class="text-white">definen tu sonido visual</strong>.</p>
+      <p class="hero-copy">Dejá de acumular ideas. Con conceptos visuales únicos y producción profesional, transformamos tu música en narrativas visuales impactantes.</p>
+      <p class="meta">Proyectos limitados · Enfoque personalizado</p>
+    </header>
+
+    <div class="divider my-12 reveal"></div>
+
+    <main class="space-y-12">
+      <!-- Métricas -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">1/semana</div><div class="text-sm text-gray-400 mt-1">Videoclip entregado</div>
+        </div></div>
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">1:1</div><div class="text-sm text-gray-400 mt-1">Dirección personal</div>
+        </div></div>
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">Equipo</div><div class="text-sm text-gray-400 mt-1">Completo</div>
+        </div></div>
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">Calidad</div><div class="text-sm text-gray-400 mt-1">Premium</div>
+        </div></div>
+      </section>
+
+      <!-- Trayectoria -->
+      <section class="grid grid-cols-3 gap-4 reveal">
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">50+</div><div class="text-sm text-gray-400 mt-1">Artistas con los que trabajé</div>
+        </div></div>
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">100+</div><div class="text-sm text-gray-400 mt-1">Videoclips producidos</div>
+        </div></div>
+        <div class="card-container"><div class="card p-6 text-center">
+          <div class="text-4xl font-black text-white">8+ años</div><div class="text-sm text-gray-400 mt-1">Filmando a diario</div>
+        </div></div>
+      </section>
+
+      <!-- Resultados -->
+      <section class="reveal-left">
+        <div class="card-container p-8 sm:p-10">
+          <div class="card p-6 sm:p-8">
+            <span class="eyebrow">Resultados</span>
+            <h2 class="text-3xl font-black uppercase mb-6 text-white">Lo que obtenés</h2>
+            <ul class="grid md:grid-cols-2 gap-5 text-lg">
+              <li class="bg-black/40 rounded-xl p-5 border border-gray-800 flex gap-3">
+                <svg class="icon text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <div><strong class="text-white">Videoclip profesional</strong> listo para lanzamiento (concepto, dirección, filmación, <em>edición</em> y <em>colorización</em>). <span class="text-gray-400">Adaptado a tu visión.</span></div>
+              </li>
+              <li class="bg-black/40 rounded-xl p-5 border border-gray-800 flex gap-3">
+                <svg class="icon text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8h4v8h-4z"/></svg>
+                <div><strong class="text-white">Dirección y visión</strong> 1:1. Un artista por proyecto. Narrativa visual coherente.</div>
+              </li>
+              <li class="bg-black/40 rounded-xl p-5 border border-gray-800 flex gap-3">
+                <svg class="icon text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+                <div><strong class="text-white">Equipo profesional</strong> en locación. Cinefotógrafos, directores de arte y técnicos especializados.</div>
+              </li>
+              <li class="bg-black/40 rounded-xl p-5 border border-gray-800 flex gap-3">
+                <svg class="icon text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2 4 4 10-10 2 2-12 12z"/></svg>
+                <div><strong class="text-white">Entrega completa</strong>: master 4K, versiones para redes sociales + <span class="text-white">material BTS</span> (detrás de escenas, fotos profesionales).</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trabajos destacados - MOVIDO DESPUÉS DE RESULTADOS -->
+      <section class="reveal">
+        <span class="eyebrow">Portfolio</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Trabajos destacados</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Video 1 -->
+          <a href="https://youtu.be/_mYd2E8V4wY?si=FUUF9F7ylcSBKtlm" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/_mYd2E8V4wY/maxresdefault.jpg" alt="Videoclip destacado - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Videoclip Destacado</div>
+              <div class="video-subtitle">Dirección y producción completa</div>
+            </div>
+          </a>
+          
+          <!-- Video 2 -->
+          <a href="https://www.youtube.com/watch?v=iWnRPcy-JPI&list=RDiWnRPcy-JPI&start_radio=1" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/iWnRPcy-JPI/maxresdefault.jpg" alt="Videoclip musical - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Producción Musical</div>
+              <div class="video-subtitle">Concepto visual innovador</div>
+            </div>
+          </a>
+          
+          <!-- Video 3 -->
+          <a href="https://www.youtube.com/watch?v=9_HmVkCf2cA&list=RD9_HmVkCf2cA&start_radio=1" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/9_HmVkCf2cA/maxresdefault.jpg" alt="Videoclip artístico - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Videoclip Artístico</div>
+              <div class="video-subtitle">Narrativa visual profunda</div>
+            </div>
+          </a>
+          
+          <!-- Video 4 -->
+          <a href="https://youtu.be/6zwnMZvve6E?si=Qw2KMUQER0D_Mot_" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/6zwnMZvve6E/maxresdefault.jpg" alt="Videoclip cinematográfico - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Estilo Cinematográfico</div>
+              <div class="video-subtitle">Planos cuidados e iluminación</div>
+            </div>
+          </a>
+          
+          <!-- Video 5 -->
+          <a href="https://youtu.be/ta-mjsS7cqg?si=SNvvDEchkNFRrjsh" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/ta-mjsS7cqg/maxresdefault.jpg" alt="Videoclip conceptual - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Concepto Visual</div>
+              <div class="video-subtitle">Metáforas y simbolismo</div>
+            </div>
+          </a>
+          
+          <!-- Video 6 -->
+          <a href="https://youtu.be/CsvcKwhF6po?si=MYR5KZZ6AvTdOWh_" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/CsvcKwhF6po/maxresdefault.jpg" alt="Videoclip documental - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Estilo Documental</div>
+              <div class="video-subtitle">Autenticidad y esencia</div>
+            </div>
+          </a>
+          
+          <!-- Video 7 (NUEVO VIDEO) -->
+          <a href="https://www.youtube.com/watch?v=Qlw3m61CmIU&list=RDQlw3m61CmIU&start_radio=1" target="_blank" class="video-thumbnail group relative overflow-hidden rounded-2xl">
+            <img src="https://img.youtube.com/vi/Qlw3m61CmIU/maxresdefault.jpg" alt="Nuevo videoclip - Landro" class="w-full h-48 md:h-64 object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="play-button"></div>
+            <div class="video-info">
+              <div class="video-title">Nuevo Estilo Visual</div>
+              <div class="video-subtitle">Innovación y creatividad</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Por qué -->
+      <section class="reveal-right">
+        <span class="eyebrow">Por qué existe</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">De problema a resultado</h2>
+        <div class="grid md:grid-cols-2 gap-6 text-lg">
+          <ul class="card-container"><div class="card p-6 space-y-3">
+            <li class="flex gap-3"><span class="text-white">❌</span> Tenés ideas visuales que nunca se concretas.</li>
+            <li class="flex gap-3"><span class="text-white">❌</span> Perdés tiempo coordinando equipos y locaciones.</li>
+            <li class="flex gap-3"><span class="text-white">❌</span> Falta una visión clara que unifique concepto y ejecución.</li>
+            <li class="flex gap-3"><span class="text-white">❌</span> Los proyectos se diluyen y perdés el impulso creativo.</li>
+          </div></ul>
+          <ul class="card-container"><div class="card p-6 space-y-3">
+            <li class="flex gap-3"><span class="text-accent">✅</span> Te vas con un videoclip profesional listo para lanzar.</li>
+            <li class="flex gap-3"><span class="text-accent">✅</span> Equipo completo y locaciones gestionadas: cero fricción.</li>
+            <li class="flex gap-3"><span class="text-accent">✅</span> Dirección visual 1:1 con narrativa coherente.</li>
+            <li class="flex gap-3"><span class="text-accent">✅</span> Calendario concreto: preproducción, filmación y entrega.</li>
+          </div></ul>
+        </div>
+      </section>
+
+      <!-- Proceso -->
+      <section class="reveal">
+        <span class="eyebrow">Proceso</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Cómo trabajamos</h2>
+        <ol class="grid md:grid-cols-3 gap-6 text-lg">
+          <li class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl mb-2">1) Concepto</h3>
+            <p>Desarrollo de narrativa visual, storyboard y plan de producción.</p>
+          </div></li>
+          <li class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl mb-2">2) Producción</h3>
+            <p>Filmación con equipo completo y dirección en locación.</p>
+          </div></li>
+          <li class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl mb-2">3) Postproducción</h3>
+            <p>Edición, colorización, efectos y entrega final en formatos para todas las plataformas.</p>
+          </div></li>
+        </ol>
+      </section>
+
+      <!-- Compromiso -->
+      <section class="card-container p-8 sm:p-10 reveal-left">
+        <div class="card p-6 sm:p-8">
+          <span class="eyebrow">Compromiso</span>
+          <h2 class="text-3xl font-black uppercase mb-4 text-white">Entrega profesional</h2>
+          <p class="text-lg">Por cada proyecto: <strong class="text-white">1 videoclip premium terminado</strong>. Si no cumplimos con los estándares acordados, <strong class="text-white">trabajo sin costo adicional hasta que estés satisfecho</strong>. Si el proyecto requiere más tiempo por complejidad creativa, lo comunicamos desde el inicio.</p>
+        </div>
+      </section>
+
+      <!-- Incluye -->
+      <section class="reveal-right">
+        <span class="eyebrow">Servicios</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Incluye</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-lg">
+          <ul class="space-y-3 card-container"><div class="card p-6 list-disc list-inside">
+            <li>Dirección creativa y desarrollo de concepto visual.</li>
+            <li>Guionización y storyboard detallado.</li>
+            <li>Filmación con equipo profesional y equipos 4K.</li>
+            <li>Edición profesional y colorización cinematográfica.</li>
+            <li>Efectos visuales básicos y corrección de audio.</li>
+          </div></ul>
+          <ul class="space-y-3 card-container"><div class="card p-6 list-disc list-inside">
+            <li>Dirección de arte y vestuario.</li>
+            <li>Gestión de locaciones y permisos.</li>
+            <li>Maquillaje y peluquería profesional.</li>
+            <li>Versiones adaptadas para redes sociales.</li>
+            <li>Material BTS (detrás de escenas).</li>
+          </div></ul>
+        </div>
+      </section>
+
+      <!-- Estilos -->
+      <section class="reveal">
+        <span class="eyebrow">Estilos</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Enfoques visuales</h2>
+        <div class="grid md:grid-cols-3 gap-6 text-lg">
+          <div class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl">Cinematográfico</h3>
+            <p class="mt-2">Narrativa visual profunda con planos cuidados y iluminación dramática.</p>
+          </div></div>
+          <div class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl">Conceptual</h3>
+            <p class="mt-2">Metáforas visuales y simbolismo que amplifican el mensaje de la canción.</p>
+          </div></div>
+          <div class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl">Documental</h3>
+            <p class="mt-2">Estilo crudo y auténtico que captura la esencia del artista en su entorno.</p>
+          </div></div>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">Cada proyecto es único. Adaptamos el estilo a tu visión.</p>
+      </section>
+
+      <!-- Adicional -->
+      <section class="reveal-left">
+        <span class="eyebrow">Adicional</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Servicios opcionales</h2>
+        <div class="card-container"><div class="card p-6">
+          <p class="text-lg">Amplía tu proyecto con servicios especializados:</p>
+          <ul class="mt-3 space-y-2 list-disc list-inside text-lg">
+            <li>Efectos visuales avanzados (VFX) y motion graphics.</li>
+            <li>Sesión de fotos profesionales para artwork.</li>
+            <li>Videos líricos animados.</li>
+            <li>Contenido adicional para redes sociales.</li>
+          </ul>
+        </div></div>
+      </section>
+
+      <!-- Fit -->
+      <section class="reveal-right">
+        <span class="eyebrow">Fit</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">¿Es para vos?</h2>
+        <div class="grid md:grid-cols-2 gap-6 text-lg">
+          <div class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl mb-2">Sí, si...</h3>
+            <ul class="list-disc list-inside space-y-2">
+              <li>Buscás <strong>calidad visual + narrativa coherente</strong>.</li>
+              <li>Valorás dirección clara y un proceso organizado.</li>
+              <li>Tenés referencias visuales y estás abierto a colaborar.</li>
+            </ul>
+          </div></div>
+          <div class="card-container"><div class="card p-6">
+            <h3 class="text-accent font-bold text-xl mb-2">No es para vos si...</h3>
+            <ul class="list-disc list-inside space-y-2">
+              <li>Preferís procesos improvisados sin planificación.</li>
+              <li>No querés participar en el desarrollo creativo.</li>
+              <li>Buscás solo alguien que opere la cámara sin dirección.</li>
+            </ul>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Preguntas frecuentes</h2>
+        <div class="space-y-4 text-lg">
+          <div class="card-container">
+            <details class="card p-5" role="group">
+              <summary class="font-bold text-white cursor-pointer">¿Qué incluye "videoclip terminado"?</summary>
+              <p class="mt-2">Incluye concepto, dirección, filmación, edición, colorización y entrega en formatos para plataformas digitales. No incluye derechos de imagen de terceros ni locaciones con costos adicionales no acordados.</p>
+            </details>
+          </div>
+          <div class="card-container">
+            <details class="card p-5" role="group">
+              <summary class="font-bold text-white cursor-pointer">¿Cuánto tiempo toma producir un videoclip?</summary>
+              <p class="mt-2">Depende de la complejidad. Generalmente: 1 semana de preproducción, 1-2 días de filmación y 1-2 semanas de postproducción. Proyectos más simples pueden completarse en menos tiempo.</p>
+            </details>
+          </div>
+          <div class="card-container">
+            <details class="card p-5" role="group">
+              <summary class="font-bold text-white cursor-pointer">¿Puedo proponer mis propias ideas para el concepto?</summary>
+              <p class="mt-2">¡Absolutamente! Tu visión es fundamental. Trabajamos juntos para desarrollar y perfeccionar el concepto que mejor represente tu música.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto (especial) -->
+      <section class="reveal mt-20">
+        <span class="eyebrow">Contacto</span>
+        <h2 class="text-3xl font-black uppercase mb-6 text-white">Hablemos de tu proyecto</h2>
+        <div class="card-container contact-special">
+          <div class="card p-8 sm:p-10 flex flex-col items-center text-center space-y-6 bg-transparent border-0 shadow-none">
+            <!-- Teléfono -->
+            <div class="flex items-center gap-3 text-lg text-gray-300 group">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-accent group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.12 3.36a1 1 0 01-.27 1.06L9.41 10.6a16.03 16.03 0 006 6l2.5-2.5a1 1 0 011.06-.27l3.36 1.12a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/>
+              </svg>
+              <span class="font-semibold">+54 9 11 2403-9545</span>
+            </div>
+            <!-- Email principal -->
+            <div class="flex items-center gap-3 text-lg text-gray-300 group">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-accent group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <a href="mailto:landrolandd@gmail.com" class="font-semibold hover:text-white transition-colors">landrolandd@gmail.com</a>
+            </div>
+            <!-- Instagram -->
+            <div class="flex items-center gap-3 text-lg text-gray-300 group">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-accent group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" />
+                <circle cx="12" cy="12" r="3.5" />
+              </svg>
+              <a href="https://instagram.com/visuals.lnd" target="_blank" class="font-semibold hover:text-white transition-colors">@visuals.lnd</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="text-center mt-14 pt-10 border-t border-gray-800/60 reveal">
+      <p class="text-sm text-gray-500">Landro · Director & Filmmaker — Videoclips con visión · Proyectos limitados</p>
+    </footer>
+  </div>
+
+  <!-- Scripts optimizados -->
+  <script>
+  // Scroll reveal
+  (function(){
+    if(!('IntersectionObserver' in window)){
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el=>el.classList.add('revealed'));
+      return;
+    }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('revealed'); io.unobserve(e.target); }
+      });
+    }, { threshold:.15 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el=>io.observe(el));
+  })();
+
+  // Cursor glow (auto-disable on touch y para preferencia de movimiento reducida)
+  (function(){
+    const glow = document.querySelector('.cursor-glow');
+    const isTouch = ('ontouchstart' in window) || window.matchMedia('(hover: none)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if(isTouch || prefersReducedMotion){ 
+      document.body.style.cursor='auto'; 
+      if(glow) glow.style.display='none'; 
+      return; 
+    }
+    
+    window.addEventListener('mousemove', e=>{ 
+      if(glow){ 
+        glow.style.left=e.clientX+'px'; 
+        glow.style.top=e.clientY+'px'; 
+      } 
+    });
+    
+    const inter = document.querySelectorAll('a, button, [role="button"], summary, .card, [data-interactive="true"]');
+    inter.forEach(el=>{
+      el.addEventListener('mouseenter', ()=>glow && glow.classList.add('interactive'));
+      el.addEventListener('mouseleave', ()=>glow && glow.classList.remove('interactive'));
+    });
+  })();
+
+  // Parallax leve en hero (solo si no hay preferencia de movimiento reducida)
+  (function(){
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+    
+    const title = document.querySelector('.metal');
+    const promise = document.querySelector('.hero-promise');
+    let ticking=false;
+    function onScroll(){
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(()=>{
+        const y=window.scrollY||0;
+        if(title) title.style.transform=`translateY(${Math.min(40,y*0.06)}px)`;
+        if(promise) promise.style.transform=`translateY(${Math.min(60,y*0.10)}px)`;
+        ticking=false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+  })();
+
+  // Partículas fondo (solo si no hay preferencia de movimiento reducida)
+  (function(){
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+    
+    const canvas = document.getElementById('particleCanvas'); if(!canvas) return;
+    const ctx = canvas.getContext('2d'); let w,h,dpr;
+    function resize(){ dpr=window.devicePixelRatio||1; w=canvas.clientWidth; h=canvas.clientHeight; canvas.width=w*dpr; canvas.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    resize(); window.addEventListener('resize', resize);
+    const R=(a,b)=>Math.random()*(b-a)+a;
+    const dots=[]; for(let i=0;i<120;i++){ dots.push({x:R(0,w),y:R(0,h),vx:R(-.05,.05),vy:R(-.05,.05),r:R(.6,2),a:R(.1,.5),tw:R(.002,.006),h:Math.random()<.6?200:260}); }
+    let last=performance.now();
+    function tick(now){
+      const dt=Math.min(33, now-last); last=now; ctx.clearRect(0,0,w,h); ctx.globalCompositeOperation='lighter';
+      dots.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt;
+        if(p.x<-10) p.x=w+10; if(p.x>w+10) p.x=-10; if(p.y<-10) p.y=h+10; if(p.y>h+10) p.y=-10;
+        p.a+=Math.sin(now*p.tw)*.003; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=`hsla(${p.h},60%,60%,${Math.max(.05,Math.min(.35,p.a))})`; ctx.fill(); });
+      ctx.globalCompositeOperation='source-over'; requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // Card tilt + ripple (solo si no hay preferencia de movimiento reducida)
+  (function(){
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHover = window.matchMedia('(hover:hover)').matches;
+    const cards = document.querySelectorAll('.card');
+    
+    cards.forEach(card=>{
+      if(supportsHover && !prefersReducedMotion){
+        card.addEventListener('mousemove', e=>{
+          const r=card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width; const y=(e.clientY-r.top)/r.height;
+          const rx=(.5-y)*8; const ry=(x-.5)*8;
+          card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+          card.style.boxShadow=`0 16px 32px rgba(0,0,0,.45), 0 0 36px rgba(109,157,197,.18)`;
+        });
+        card.addEventListener('mouseleave',()=>{ card.style.transform=''; card.style.boxShadow=''; });
+      }
+      
+      if (!prefersReducedMotion) {
+        card.addEventListener('click', e=>{
+          const rip=document.createElement('span'); rip.className='ripple';
+          const r=card.getBoundingClientRect(); rip.style.left=(e.clientX-r.left)+'px'; rip.style.top=(e.clientY-r.top)+'px';
+          card.appendChild(rip); setTimeout(()=>rip.remove(),900);
+        });
+      }
+    });
+  })();
+
+  // FAQ height animation wrapper
+  (function(){
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('details').forEach(d=>{
+      if(d.__wrapped) return;
+      const summary = d.querySelector('summary'); if(!summary) return;
+      const rest = Array.from(d.children).filter(n=>n!==summary);
+      const wrap = document.createElement('div'); wrap.className='details-content';
+      rest.forEach(n=>wrap.appendChild(n)); d.appendChild(wrap);
+      function setHeight(open){
+        if(prefersReduced){ wrap.style.maxHeight=open?'none':'0px'; wrap.style.opacity=open?'1':'0'; return; }
+        if(open){
+          wrap.style.maxHeight=wrap.scrollHeight+'px'; wrap.style.opacity='1';
+          const tidy=e=>{ if(e.propertyName==='max-height'){ wrap.style.maxHeight='none'; wrap.removeEventListener('transitionend', tidy);} };
+          wrap.addEventListener('transitionend', tidy);
+        } else {
+          wrap.style.maxHeight=wrap.scrollHeight+'px'; requestAnimationFrame(()=>{ wrap.style.maxHeight='0px'; wrap.style.opacity='0'; });
+        }
+      }
+      setHeight(d.open); d.addEventListener('toggle', ()=>setHeight(d.open)); d.__wrapped=true;
+    });
+  })();
+  </script>
+</body>
+</html>
